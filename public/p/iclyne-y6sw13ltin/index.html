@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>ICLYNE store wireframe</title>
+<meta name="claude:search" content="Clickable black-and-white wireframe of a Shopify haircare store: home with the product line, ritual and serum finder, catalog, product pages, per-product landing pages with an ingredient breakdown and a floating buy box, cart and checkout. Toggle overlays show which Shopify section and template each block maps to, plus a notes view on naming and cosmetic-claim compliance. Similar to an e-commerce prototype or clickable mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f3f3,#111111);--card:light-dark(#fff,#1a1a1a);--ink:light-dark(#161616,#eaeaea);--mute:light-dark(#676767,#a0a0a0);
+--line:light-dark(#d9d9d9,#323232);--night:#0c0c0c;--violet:#434343;--gold:#a7a7a7;--gold2:light-dark(#6c6c6c,#bababa);
+--den:#7c7c7c;--root:#969696;--ann:#797979}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select{font:inherit}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:24px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none;font-weight:500}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.gold{background:var(--gold);color:#131313;border-color:var(--gold)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--den);outline-offset:2px}
+.grid{display:grid;gap:20px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+
+/* prototype bar */
+#proto{position:sticky;top:0;z-index:50;background:#1b1b1b;color:#eee;font-size:14px}
+#proto .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding-block:8px}
+#proto nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+#proto nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:8px;color:#cbcbcb}
+#proto nav a.on{background:#343434;color:#fff}
+#proto label{display:flex;gap:8px;align-items:center;cursor:pointer;min-height:40px}
+#proto b{color:var(--gold);font-weight:600}
+
+/* annotations */
+[data-s]{position:relative}
+body.ann [data-s]{outline:1.5px dashed var(--ann);outline-offset:-3px}
+body.ann [data-s]::before{content:attr(data-s);position:absolute;z-index:5;top:4px;right:4px;background:#000;color:#fff;border:1px solid #fff;font:500 12px/1.3 Inter,sans-serif;padding:3px 8px;border-radius:4px;max-width:calc(100% - 12px);pointer-events:none}
+.note{display:none;border-left:3px solid var(--ann);background:light-dark(#f3f3f3,#1e1e1e);padding:10px 14px;font-size:14px;border-radius:0 8px 8px 0;margin-top:14px}
+body.ann .note{display:block}
+
+/* store header */
+.announce{background:var(--night);color:#e4e4e4;text-align:center;font-size:13px;padding:8px 16px}
+header.site{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:56px;z-index:40}
+header.site .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:28px;letter-spacing:.06em;text-decoration:none}
+header.site nav{display:flex;gap:18px;flex:1;overflow-x:auto}
+header.site nav a{flex:none;text-decoration:none;font-size:15px}
+.cartbtn{display:flex;gap:6px;align-items:center;text-decoration:none;min-height:44px}
+.cartbtn span{background:var(--violet);color:#fff;border-radius:99px;font-size:12px;padding:1px 8px}
+@media(max-width:720px){header.site nav{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 70% 60%,#2b2b2b 0%,#131313 45%,var(--night) 75%);color:#f1f1f1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;min-height:560px;padding-block:40px}
+.hero p.lead{font-size:18px;color:#d1d1d1;max-width:30em;margin:18px 0 26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.lineup{display:flex;align-items:flex-end;justify-content:center;gap:2%;height:min(52vw,480px)}
+.lineup img{height:auto;filter:grayscale(1) drop-shadow(0 30px 30px rgba(0,0,0,.55))}
+.lineup a{display:block;text-align:center;text-decoration:none;color:#d4d4d4;font-size:13px}
+.lineup a span{display:block;margin-top:10px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.lineup{height:auto}}
+
+.strip{background:var(--night);color:#c9c9c9;border-top:1px solid #252525}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-block:16px;font-size:14px}
+.strip b{color:var(--gold);font-weight:500}
+
+/* product cards */
+.cards{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.pc .ph{aspect-ratio:4/5;display:grid;place-items:center;padding:22px;background:radial-gradient(80% 70% at 50% 60%,var(--tint,#e9e9e9),transparent 70%),light-dark(#efefef,#1f1f1f);text-decoration:none}
+.pc .ph img{max-height:100%;width:auto;object-fit:contain;filter:grayscale(1) drop-shadow(0 16px 16px rgba(0,0,0,.25))}
+.pc .bd{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc h3{font-size:22px}
+.pc .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+.step{font-size:13px;color:var(--gold2);font-weight:500}
+
+/* ritual */
+.ritual{background:var(--card)}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:s}
+.st{border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:start}
+.st img{height:120px;width:auto;margin:auto}
+.st .freq{font-size:13px;color:var(--mute)}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+.bundles{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:36px}
+.bun{border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px;background:var(--bg)}
+.bun .imgs{display:flex;align-items:flex-end;gap:8px;height:110px}
+.bun .imgs img{height:100%;width:auto}
+.bun .imgs img.mk{height:70%}
+.price s{color:var(--mute);margin-left:6px;font-size:14px}
+.save{color:#131313;background:var(--gold);font-size:12px;padding:2px 8px;border-radius:99px;font-weight:600}
+
+/* finder */
+.finder{background:#121212;color:#ececec}
+.finder .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:820px){.finder .wrap{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid #363636;background:#1a1a1a;color:inherit;cursor:pointer;min-height:56px}
+.opt[aria-pressed=true]{border-color:var(--gold);background:#242424}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sv{border-radius:14px;padding:18px;background:#1a1a1a;border:1px solid #363636;display:grid;gap:10px;transition:opacity .2s}
+.sv.dim{opacity:.4}
+.sv .top{display:flex;gap:12px;align-items:flex-end}
+.sv img{height:130px;width:auto}
+.sv ul{margin:0;padding-left:18px;font-size:14px;color:#cccccc}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:4px;color:#fff}
+@media(max-width:520px){.vs{grid-template-columns:minmax(0,1fr)}}
+
+/* ingredients */
+.ing{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.ing div{border-top:1px solid var(--line);padding-top:12px}
+.ing b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600}
+.ph-box{border:1.5px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mute)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:500;list-style-position:outside}
+details>div{padding-bottom:16px;color:var(--mute)}
+footer{background:var(--night);color:#b8b8b8;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;padding-block:44px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+
+/* catalog */
+.cat{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px}
+@media(max-width:820px){.cat{grid-template-columns:minmax(0,1fr)}}
+.filters fieldset{border:0;padding:0;margin:0 0 22px}
+.filters legend{font-weight:600;margin-bottom:8px}
+.filters label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.filters input{width:18px;height:18px;accent-color:var(--violet)}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+select{min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+
+/* pdp */
+.pdp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}
+@media(max-width:820px){.pdp{grid-template-columns:minmax(0,1fr)}}
+.gal{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px}
+.gal .thumbs{display:grid;gap:10px;align-content:start}
+.gal .thumbs div{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:11px;color:var(--mute);text-align:center;padding:4px;background:var(--card)}
+.gal .main{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;padding:40px;background:radial-gradient(70% 60% at 50% 60%,var(--tint),transparent 70%),light-dark(#ededed,#1c1c1c)}
+.gal .main img{max-height:100%;width:auto;filter:grayscale(1) drop-shadow(0 30px 30px rgba(0,0,0,.3))}
+.buy{display:grid;gap:16px;align-content:start}
+.qty{display:inline-flex;border:1px solid var(--line);border-radius:99px;align-items:center}
+.qty button{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;font-size:18px}
+.qty span{min-width:28px;text-align:center}
+.radio{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;background:var(--card)}
+.radio input{margin-top:4px;accent-color:var(--violet);width:18px;height:18px}
+.benefits{margin:0;padding-left:20px}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+
+/* cart / checkout */
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:36px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.line{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.line .th{height:96px;border-radius:10px;display:grid;place-items:center;background:light-dark(#ededed,#1f1f1f);padding:8px}
+.line .th img{max-height:100%;width:auto}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px;position:sticky;top:140px}
+.sum .r{display:flex;justify-content:space-between;gap:12px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--den))}
+.upsell{border:1px dashed var(--gold);border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.field{display:grid;gap:6px}
+.field input{min-height:46px;border-radius:8px;border:1px solid var(--line);padding:0 12px;background:var(--card);color:var(--ink);font-size:16px}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.express{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.express div{height:46px;border-radius:8px;display:grid;place-items:center;font-weight:600;font-size:14px;color:#fff}
+.fake{height:46px;border-radius:8px;border:1.5px dashed var(--line);display:flex;align-items:center;padding:0 12px;color:var(--mute);font-size:14px}
+.ck h2{font-size:28px;margin:28px 0 12px}
+
+/* notes */
+.notes table{width:100%;border-collapse:collapse;font-size:15px}
+.notes th,.notes td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.notes th{font-weight:600}
+.risk{font-weight:600}.risk.h{color:#696969}.risk.m{color:#858585}.risk.l{color:#777777}
+.notes h2{margin:40px 0 14px}
+.notes ul{padding-left:20px}
+.notes li{margin-bottom:6px}
+.scroll{overflow-x:auto}
+.view{display:none}.view.on{display:block}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+
+.mk{display:inline-grid;place-items:center;width:1.25em;height:1.25em;min-width:20px;min-height:20px;font:600 12px/1 Inter,sans-serif;border:1.5px solid currentColor;vertical-align:middle;flex:none}
+.mk.d{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mk.r{border-radius:50%}
+.finder .mk.d,.lph .mk.d{background:#fff;color:#000;border-color:#fff}
+.float .r{display:flex;justify-content:space-between;gap:12px}
+h1 .mk{font-size:18px;width:34px;height:34px;vertical-align:.35em}
+.tag{border:1px solid currentColor;color:inherit!important}
+img{filter:grayscale(1)}
+.lph{background:#111;color:#f2f2f2}
+.lph .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:30px;align-items:center;min-height:560px;padding-block:48px}
+.lphi{height:min(60vw,520px);display:grid;place-items:center;background:radial-gradient(60% 55% at 50% 60%,#3a3a3a,transparent 70%)}
+.lphi img{max-height:100%;width:auto}
+@media(max-width:820px){.lph .wrap{grid-template-columns:minmax(0,1fr)}.lphi{height:360px}}
+.lp{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start;padding-block:40px}
+.lps{padding-block:36px;border-bottom:1px solid var(--line)}
+.brow{display:grid;grid-template-columns:130px minmax(0,1fr) 24px;gap:12px;align-items:center}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.icard{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.icard b{display:block;font-family:"Cormorant Garamond",serif;font-size:21px}
+.iph{aspect-ratio:1;border:1.5px dashed var(--line);border-radius:8px;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--mute);padding:4px}
+.tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:700px){.tx{grid-template-columns:minmax(0,1fr)}}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.cmp>div{border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:8px;background:var(--card)}
+.cmp>div.cur{border:2px solid var(--ink)}
+.cmp ul{margin:0;padding-left:18px;font-size:14px}
+.float{position:sticky;top:140px;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:20px;display:grid;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.18);z-index:30}
+.fhead{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center}
+.fhead img{height:72px;width:auto;margin:auto}
+.fdet{display:grid;gap:10px}
+.fbtns{display:grid;gap:10px}
+.wish{display:flex;gap:8px;align-items:center;justify-content:center;min-height:44px;background:none;border:0;color:inherit;cursor:pointer;font-size:15px;text-decoration:underline}
+@media(max-width:900px){
+ .lp{grid-template-columns:minmax(0,1fr)}
+ .float{position:fixed;top:auto;bottom:0;left:0;right:0;border-radius:16px 16px 0 0;border-width:2px 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));gap:8px}
+ .float .fdet,.fhead>div>span{display:none}
+ .fhead{grid-template-columns:36px minmax(0,1fr)}.fhead img{height:44px}
+ .fbtns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fbtns .btn{padding:0 10px;font-size:14px}
+ .wish{display:none}
+ body.onlp footer{padding-bottom:170px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body class="ann">
+
+<div id="proto"><div class="wrap">
+  <b>Прототип</b>
+  <nav id="pnav">
+    <a href="#home">Главная</a><a href="#catalog">Каталог</a><a href="#product-density">Карточка</a><a href="#landing-density">Лендинг</a><a href="#cart">Корзина</a><a href="#checkout">Чекаут</a><a href="#notes">Решения и комплаенс</a>
+  </nav>
+  <label><input type="checkbox" id="annT" checked> Shopify-разметка</label>
+</div></div>
+
+<div class="announce" data-s="section: announcement-bar">Complimentary shipping over $75 · Build your ritual and save up to 15%</div>
+<header class="site" data-s="section: header (group)"><div class="wrap">
+  <a class="logo" href="#home">ICLYNE</a>
+  <nav><a href="#catalog">Shop all</a><a href="#home-ritual">The ritual</a><a href="#home-finder">Find your serum</a><a href="#home-ing">Ingredients</a><a href="#notes">About</a></nav>
+  <a class="cartbtn" href="#cart">Bag <span id="cc">0</span></a>
+</div></header>
+
+<!-- HOME -->
+<main id="v-home" class="view">
+  <section class="hero" data-s="section: hero-lineup · templates/index.json">
+    <div class="wrap">
+      <div>
+        <h1>The scalp-first ritual for fuller-looking hair</h1>
+        <p class="lead">Four formulas, one routine. Cleanse and refresh the scalp, restore the lengths, then target the roots with the serum made for your concern.</p>
+        <div class="ctas"><a class="btn gold" href="#home-ritual">Shop the ritual</a><a class="btn" href="#home-finder">Which serum is for me?</a></div>
+      </div>
+      <div class="lineup" id="lineup"></div>
+    </div>
+  </section>
+  <div class="strip" data-s="section: icon-strip"><div class="wrap">
+    <span><b>Caffeine</b> + rosemary for the scalp</span><span><b>Peptides</b> for denser-looking roots</span><span><b>Four oils</b> + keratin for the lengths</span><span>Free shipping over $75</span>
+  </div></div>
+
+  <section class="band" data-s="section: featured-collection (collection: the-line)"><div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px">
+      <div><h2>The line</h2><p class="mute" style="margin-top:8px">Every product carries its step in the ritual, and each serum has its own mark, so the two never get confused.</p></div>
+      <a class="btn" href="#catalog">Shop all</a>
+    </div>
+    <div class="grid cards" id="homeCards"></div>
+    <p class="note">Карточка показывает шаг ритуала и цветовой код. Данные берутся из метаполей товара: custom.step, custom.concern, custom.marker — одна секция обслуживает и главную, и каталог.</p>
+  </div></section>
+
+  <section class="band ritual" id="home-ritual" data-s="section: ritual-steps + bundles (metaobject: ritual_step)"><div class="wrap">
+    <h2>One routine, three steps</h2>
+    <p class="mute" style="margin:10px 0 30px;max-width:40em">Use them alone or together. The ritual works best as a whole: the shampoo preps the scalp, the mask restores the lengths, the serum stays on the roots.</p>
+    <div class="grid steps" id="steps"></div>
+    <div class="grid bundles" id="bundles"></div>
+    <p class="note">Наборы делаются через Shopify Bundles (бесплатное приложение) — это отдельные товары-бандлы со своей скидкой и складским учётом. В «Полном ритуале» покупатель выбирает сыворотку — это и есть момент, где работает подборщик ниже.</p>
+  </div></section>
+
+  <section class="band finder" id="home-finder" data-s="section: serum-finder (custom, metaobjects)"><div class="wrap">
+    <div>
+      <h2>Two serums, two different jobs</h2>
+      <p style="margin-top:12px;color:#cccccc">They share a bottle, not a purpose. Tell us what you notice most and we will point you to the right one.</p>
+      <div class="opts" id="opts"></div>
+      <div id="rec" style="margin-top:20px"></div>
+    </div>
+    <div class="vs" id="vs"></div>
+    <p class="note" style="grid-column:1/-1;color:var(--ink)">Ключевой приём: на сайте у сывороток разные имена (Density / Root Strength) и знак, который работает без цвета: квадрат D и круг R. На упаковке стоит предложить ободок на горлышке или стикер с тем же знаком — сейчас флаконы отличаются только объёмом.</p>
+  </div></section>
+
+  <section class="band" id="home-ing" data-s="section: ingredient-spotlight (metaobject: ingredient)"><div class="wrap">
+    <h2 style="margin-bottom:28px">What is inside</h2>
+    <div class="grid ing" id="ing"></div>
+  </div></section>
+
+  <section class="band" style="padding-top:0" data-s="app block: reviews (Judge.me / Okendo)"><div class="wrap">
+    <div class="ph-box">Reviews and before/after UGC will sit here once real reviews exist. Wireframe placeholder, no sample reviews shown on purpose.</div>
+  </div></section>
+
+  <section class="band ritual" data-s="section: collapsible-content (FAQ)"><div class="wrap" style="max-width:820px">
+    <h2 style="margin-bottom:16px">Questions</h2>
+    <details><summary>Which serum should I start with?</summary><div>If your main concern is hair that looks thin or a scalp that shows through, start with Density. If you notice more hair breaking and falling while brushing, start with Root Strength.</div></details>
+    <details><summary>Can I use the mask on the scalp?</summary><div>The mask is made for mid-lengths and ends. Keep the scalp for the shampoo and serum.</div></details>
+    <details><summary>How soon will I see a difference?</summary><div>Copy to be confirmed by the brand. Avoid promising timelines or growth results: cosmetic claims only.</div></details>
+  </div></section>
+
+  <section class="band" data-s="section: newsletter"><div class="wrap" style="text-align:center;max-width:620px">
+    <h2>Join the ritual</h2><p class="mute" style="margin:10px 0 20px">Routine tips and early access. 10% off your first order.</p>
+    <form id="nl" style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><input id="nlEmail" type="email" placeholder="Email" style="min-height:46px;border-radius:99px;border:1px solid var(--line);padding:0 18px;background:var(--card);color:var(--ink);flex:1;min-width:220px;font-size:16px"><button class="btn solid">Subscribe</button></form>
+  </div></section>
+</main>
+
+<!-- CATALOG -->
+<main id="v-catalog" class="view">
+  <section class="band" data-s="templates/collection.json · main-collection"><div class="wrap">
+    <h1>Shop all</h1>
+    <p class="mute" style="margin:10px 0 30px">Four formulas and the rituals they make. Filter by what you want to change.</p>
+    <div class="cat">
+      <form class="filters" id="filters" data-s="Search & Discovery filters">
+        <fieldset><legend>Concern</legend>
+          <label><input type="checkbox" id="fThin" value="thin"> Thin-looking hair</label>
+          <label><input type="checkbox" id="fBreak" value="break"> Breakage and hair fall</label>
+          <label><input type="checkbox" id="fDry" value="dry"> Dry, damaged lengths</label>
+          <label><input type="checkbox" id="fScalp" value="scalp"> Oily or tired scalp</label>
+        </fieldset>
+        <fieldset><legend>Step</legend>
+          <label><input type="checkbox" id="fS1" value="1"> Cleanse</label>
+          <label><input type="checkbox" id="fS2" value="2"> Restore</label>
+          <label><input type="checkbox" id="fS3" value="3"> Target</label>
+          <label><input type="checkbox" id="fSet" value="set"> Sets</label>
+        </fieldset>
+        <p class="note">Фильтры строятся из метаполей custom.concern и custom.step через приложение Search & Discovery. При 4 SKU фильтры — это скорее навигация по проблемам, чем поиск.</p>
+      </form>
+      <div>
+        <div class="toolbar"><span class="mute" id="count"></span>
+          <select id="sort" aria-label="Sort"><option value="ritual">Ritual order</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select>
+        </div>
+        <div class="grid cards" id="catCards"></div>
+        <div class="upsell" style="margin-top:28px"><b>Not sure which serum?</b><span class="mute">Answer one question.</span><a class="btn" href="#home-finder">Find your serum</a></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<!-- PRODUCT -->
+<main id="v-product" class="view"><div id="pdp"></div></main>
+
+<!-- LANDING -->
+<main id="v-landing" class="view"><div id="lpg"></div></main>
+
+<!-- CART -->
+<main id="v-cart" class="view">
+  <section class="band" data-s="templates/cart.json · main-cart-items + cart-footer"><div class="wrap">
+    <h1 style="margin-bottom:24px">Your bag</h1>
+    <div class="two"><div id="lines"></div><aside class="sum" id="cartSum"></aside></div>
+    <p class="note">Прогресс-бар бесплатной доставки и апселл «дособери ритуал» — те же блоки идут в cart drawer. Апселл подставляет недостающие шаги ритуала по метаполю custom.step.</p>
+  </div></section>
+</main>
+
+<!-- CHECKOUT -->
+<main id="v-checkout" class="view">
+  <section class="band ck" data-s="Shopify Checkout · branding API + checkout UI extensions"><div class="wrap">
+    <a class="logo" href="#home" style="display:block;margin-bottom:18px">ICLYNE</a>
+    <div class="two">
+      <form id="ckForm">
+        <p class="mute small">Express checkout</p>
+        <div class="express" style="margin-top:8px"><div style="background:#535353">Shop Pay</div><div style="background:#000">Apple Pay</div><div style="background:#3f3f3f">G Pay</div></div>
+        <h2>Contact</h2>
+        <div class="field"><label for="ckEmail">Email</label><input id="ckEmail" type="email" autocomplete="email"></div>
+        <label style="display:flex;gap:10px;align-items:center;margin-top:10px;min-height:44px"><input type="checkbox" id="ckNews" checked style="width:18px;height:18px;accent-color:var(--violet)"> Email me ritual tips and offers</label>
+        <h2>Delivery</h2>
+        <div class="f2"><div class="field"><label for="ckFirst">First name</label><input id="ckFirst" autocomplete="given-name"></div><div class="field"><label for="ckLast">Last name</label><input id="ckLast" autocomplete="family-name"></div></div>
+        <div class="field" style="margin-top:12px"><label for="ckAddr">Address</label><input id="ckAddr" autocomplete="street-address"></div>
+        <div class="f2" style="margin-top:12px"><div class="field"><label for="ckCity">City</label><input id="ckCity" autocomplete="address-level2"></div><div class="field"><label for="ckZip">ZIP code</label><input id="ckZip" autocomplete="postal-code"></div></div>
+        <h2>Shipping method</h2>
+        <div class="grid" style="gap:10px" id="ship"></div>
+        <h2>Payment</h2>
+        <p class="mute small" style="margin-bottom:10px">Card fields are rendered by Shopify Payments. Shown here as placeholders only.</p>
+        <div class="grid" style="gap:10px"><div class="fake">Card number</div><div class="f2"><div class="fake">MM / YY</div><div class="fake">Security code</div></div></div>
+        <div class="upsell" data-s="checkout UI extension: add-on offer (Plus)" style="margin-top:24px"><span id="ckUp"></span></div>
+        <button class="btn solid" style="width:100%;margin-top:24px" id="pay">Pay now</button>
+        <p class="note">Чекаут в Shopify не верстается с нуля: меняем брендинг (шрифты, цвета, логотип) и добавляем блоки через Checkout UI extensions. Апселл внутри чекаута доступен только на Shopify Plus — на базовых тарифах переносим его в корзину.</p>
+      </form>
+      <aside class="sum" id="ckSum"></aside>
+    </div>
+  </div></section>
+</main>
+
+<!-- NOTES -->
+<main id="v-notes" class="view notes" lang="ru">
+  <section class="band"><div class="wrap" style="max-width:980px">
+    <h1>Решения по прототипу</h1>
+    <p class="mute" style="margin-top:12px;max-width:44em">Что предложено в структуре, где риски по формулировкам и что нужно подтвердить у бренда, прежде чем идти в дизайн.</p>
+
+    <h2>Как развести две сыворотки</h2>
+    <ul>
+      <li><b>Имена.</b> На сайте: <span class="mk d">D</span> <b>Density Serum</b> для густоты (в брифе «для роста») и <span class="mk r">R</span> <b>Root Strength Serum</b> для ломкости и выпадения волос. Сейчас обе в копирайте называются «Hair Density Serum», а на упаковке обе «Advanced Scalp Serum».</li>
+      <li><b>Маркер без цвета.</b> Прототип чёрно-белый, поэтому сыворотки различаются формой знака: чёрный квадрат «D» и круг «R», плюс объём 100 / 50 мл. Знак стоит в карточке, в подборщике, в корзине и на лендинге. Цвета подберём в дизайн-концепте, а на упаковке пригодится ободок или стикер с тем же знаком.</li>
+      <li><b>Подборщик.</b> Один вопрос «что вы замечаете чаще» на главной, в каталоге и в карточке, плюс блок сравнения в карточке каждой сыворотки.</li>
+      <li><b>Допущение.</b> В прототипе 100 мл = Density, 50 мл = Root Strength. Нужно подтвердить, какой флакон чей.</li>
+    </ul>
+
+    <h2>Риски формулировок</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Где</th><th>Сейчас</th><th>Риск</th><th>Предлагаем</th></tr></thead>
+      <tbody id="risk"></tbody>
+    </table></div>
+    <p class="mute small" style="margin-top:10px">Это ориентир по логике косметических заявлений (FDA для США, регламент ЕС 1223/2009 и общие критерии для claims), а не юридическое заключение. Финальный текст стоит прогнать через регуляторного консультанта для целевого рынка.</p>
+
+    <h2>Расхождения в материалах</h2>
+    <ul>
+      <li>Шампунь: на упаковке «DHT Blocking Shampoo with mint», в тексте «Strengthening Shampoo».</li>
+      <li>Маска: на упаковке «Restoring Hair Mask… for fuller-looking, denser hair», в тексте «Nourishing &amp; Repair Hair Mask» для сухих и повреждённых волос. Это разные обещания.</li>
+      <li>Сыворотки: на упаковке Capixyl™, Baicapil™, ALGAKTIV Densidyl™, в тексте эти торговые названия не упомянуты, а Densidyl в составе не значится. Для страницы ингредиентов нужно сверить INCI.</li>
+    </ul>
+
+    <h2>Карта Shopify</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Страница</th><th>Шаблон</th><th>Секции и приложения</th></tr></thead>
+      <tbody id="map"></tbody>
+    </table></div>
+    <p style="margin-top:14px">Метаполя товара: <code>custom.step</code>, <code>custom.concern</code> (список), <code>custom.marker</code>, <code>custom.tagline</code>, <code>custom.how_to_use</code>, <code>custom.key_ingredients</code> (ссылки на метаобъекты ingredient), <code>custom.compare_with</code> (ссылка на вторую сыворотку). Тема: Dawn или Horizon как основа, кастомные секции поверх.</p>
+
+    <h2>Что нужно от бренда</h2>
+    <ul>
+      <li>Ссылка на «предложенный сайт», чтобы сверить структуру.</li>
+      <li>Какой флакон какая сыворотка, и согласны ли на новые имена.</li>
+      <li>Рынок и валюта, цены (в прототипе условные), объёмы шампуня и маски.</li>
+      <li>Полные INCI-составы и подтверждённые тесты, если есть: только они дают право на цифры в заявлениях.</li>
+      <li>Лайфстайл-фото и текстуры для героя и ингредиентов.</li>
+    </ul>
+  </div></section>
+</main>
+
+<footer data-s="section: footer (group)"><div class="wrap">
+  <div><div class="logo" style="color:#ececec">ICLYNE</div><p style="margin-top:10px">Scalp-first haircare.</p></div>
+  <div><b style="color:#eee">Shop</b><a href="#catalog">All products</a><a href="#home-ritual">Rituals and sets</a><a href="#home-finder">Serum finder</a></div>
+  <div><b style="color:#eee">Help</b><a href="#notes">Shipping</a><a href="#notes">Returns</a><a href="#notes">Contact</a></div>
+  <div><b style="color:#eee">Legal</b><a href="#notes">Privacy</a><a href="#notes">Terms</a><p style="margin-top:10px;font-size:13px">Prices shown are sample values.</p></div>
+</div></footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const P=[
+ {id:'shampoo',name:'Strengthening Shampoo',sub:'Scalp refresh with mint',step:1,stepN:'Cleanse',img:'/p/iclyne-y6sw13ltin/img/shampoo.png',price:32,size:'250 ml',tint:'#e0e0e0',con:['scalp','thin'],
+  tag:'Scalp Refresh. Hair Strength. Healthy-Looking Volume.',
+  short:'A refreshing scalp-care shampoo with caffeine, rosemary, biotin and keratin. Cleanses the scalp, strengthens the look and feel of hair and leaves strands refreshed and soft.',
+  ben:['Cleanses and refreshes the scalp','Helps strengthen the look and feel of hair','Supports healthier-looking, fuller-looking strands','Conditions and softens hair','A refreshing cooling sensation'],
+  ing:'Caffeine, Rosemary Oil, Peppermint Oil, Biotin, Hydrolyzed Keratin, Panthenol, Castor Oil, Ginkgo Biloba Extract',
+  how:['Massage into wet scalp','Leave for 1 to 2 minutes for the cooling feel','Rinse. Use daily or as needed']},
+ {id:'mask',name:'Restoring Hair Mask',sub:'Four oils, keratin and silk',step:2,stepN:'Restore',img:'/p/iclyne-y6sw13ltin/img/mask.png',price:38,size:'250 ml',tint:'#e2e2e2',con:['dry'],
+  tag:'Smoother, shinier, easier to manage.',
+  short:'An intensive conditioning mask with macadamia, argan, jojoba and marula oils, keratin, silk proteins and panthenol. Deeply conditions and smooths dry, damaged and weakened hair.',
+  ben:['Deeply conditions and nourishes dry hair','Helps improve softness and smoothness','Reduces the appearance of frizz and flyaways','Helps improve manageability and detangling','Enhances shine'],
+  ing:'Macadamia Oil, Argan Oil, Jojoba Oil, Marula Oil, Hydrolyzed Keratin, Hydrolyzed Silk, Wheat Protein, Niacinamide, Aloe Vera, Panthenol',
+  how:['After shampoo, towel-dry hair','Apply to mid-lengths and ends for 5 to 10 minutes','Rinse. Use 1 to 2 times a week']},
+ {id:'density',name:'Density Serum',sub:'For thicker-looking hair',step:3,stepN:'Target',img:'/p/iclyne-y6sw13ltin/img/serum-100.png',price:58,size:'100 ml',tint:'#d5d5d5',mk:'d',con:['thin'],
+  tag:'Peptides for denser-looking roots.',
+  short:'A lightweight leave-in scalp serum with peptides, saw palmetto, caffeine, niacinamide and botanical extracts. Nourishes and hydrates the scalp while supporting stronger-looking, fuller-looking hair.',
+  ben:['Helps improve the appearance of hair density','Supports stronger-looking, healthier-looking hair','Nourishes and hydrates the scalp','Lightweight, leave-in formula','Helps maintain scalp moisture and comfort'],
+  ing:'Acetyl Tetrapeptide-3, Red Clover Extract, Saw Palmetto Extract, Caffeine, Niacinamide, Hyaluronic Acid, Panthenol, Baical Skullcap, Ginger, Licorice Extract',
+  how:['Part hair and apply drops to a dry or damp scalp','Massage gently for 1 minute','Do not rinse. Use daily'],
+  vs:['You notice hair looking thin or the scalp showing through','You want more fullness at the roots','Peptide and saw palmetto complex, hyaluronic acid']},
+ {id:'root',name:'Root Strength Serum',sub:'For hair fall from breakage',step:3,stepN:'Target',img:'/p/iclyne-y6sw13ltin/img/serum-50.png',price:52,size:'50 ml',tint:'#e0e0e0',mk:'r',con:['break','thin'],
+  tag:'Antioxidant care for stronger-looking hair.',
+  short:'A multi-active scalp serum with caffeine, peptides, red clover, saw palmetto, ginseng, green tea and keratin. Conditions the scalp, strengthens the appearance of hair and helps reduce breakage.',
+  ben:['Supports stronger-looking hair','Helps reduce hair breakage','Conditions and hydrates the scalp','Helps improve hair texture','Antioxidant care with botanical extracts'],
+  ing:'Caffeine, Acetyl Tetrapeptide-3, Red Clover, Saw Palmetto, Ginseng, Green Tea, Hydrolyzed Keratin, Panthenol, Hyaluronic Acid, Niacinamide',
+  how:['Apply drops along partings on the scalp','Massage gently for 1 minute','Do not rinse. Use daily'],
+  vs:['You see more hair in the brush or shower','Hair feels weak and breaks easily','Ginseng, green tea and keratin with the peptide complex']}
+];
+const B=[
+ {id:'ritual',name:'The Full Ritual',items:['shampoo','mask','density'],off:.15,desc:'Shampoo, mask and the serum of your choice.'},
+ {id:'duo',name:'Scalp Duo',items:['shampoo','density'],off:.10,desc:'Shampoo and serum for daily scalp care.'}
+];
+const ING=[['Caffeine','Shampoo, both serums','Wakes up the scalp feel and pairs with rosemary in the cleanse.'],['Acetyl Tetrapeptide-3 + red clover','Both serums','A peptide complex commonly used in hair-density care.'],['Saw palmetto','Both serums','A botanical extract used in scalp-care formulas.'],['Four oils','Mask','Macadamia, argan, jojoba and marula for softness and shine.'],['Keratin + silk','Shampoo, mask, Root Strength','Proteins that improve the look and feel of each strand.']];
+const Q=[['thin','My hair looks thinner or my scalp shows through','density'],['break','I find more hair in my brush or shower','root'],['dry','My lengths are dry, frizzy and hard to manage','mask']];
+const RISK=[
+ ['Шампунь, упаковка','DHT Blocking Shampoo','h','Заявление о действии на гормон — это заявление лекарственного типа. В США делает продукт drug, в ЕС не проходит как косметика.','Strengthening Shampoo · Scalp Refresh'],
+ ['Сыворотка A','«для роста волос»','h','Рост волос — физиологический эффект. Такие заявления допустимы только для лекарств.','For thicker-looking hair · improves the appearance of density'],
+ ['Сыворотка B','«против выпадения»','h','Anti-hair loss — лекарственное заявление.','Helps reduce hair breakage · for stronger-looking hair'],
+ ['Сыворотки','Saw palmetto как «блокатор»','m','Ингредиент можно называть, но не приписывать ему действие на ДГТ.','Упоминать только в составе, без механизма'],
+ ['Маска, упаковка','for fuller-looking, denser hair','l','«-looking» делает фразу косметической, но расходится с текстом про сухие волосы.','Оставить или выровнять с текстом'],
+ ['Сайт','Цифры (−X% выпадения, +Y% густоты)','m','Допустимы только с подтверждённым тестом и сноской.','Не показывать, пока нет исследований']
+];
+const MAP=[['Главная','index.json','hero-lineup, icon-strip, featured-collection, ritual-steps, bundles, serum-finder, ingredient-spotlight, reviews (app), FAQ, newsletter'],['Каталог','collection.json','main-collection, Search & Discovery filters, finder banner'],['Карточка','product.json (+ product.serum.json)','main-product, compare-serums, ritual-upsell, how-to-use, ingredients, FAQ, reviews (app)'],['Набор','product.bundle.json','Shopify Bundles, выбор сыворотки как вариант'],['Корзина','cart.json + cart drawer','free-shipping bar, ritual upsell'],['Чекаут','Checkout','branding API, UI extensions (Plus для апселла)']];
+
+const $=id=>document.getElementById(id);
+const byId=id=>P.find(p=>p.id===id);
+const money=n=>'$'+n.toFixed(2).replace('.00','');
+const esc=s=>String(s);
+let cart=[];try{cart=JSON.parse(localStorage.getItem('iclyne-cart'))||[]}catch(e){}
+if(!cart.length)cart=[{id:'shampoo',q:1},{id:'density',q:1}];
+const save=()=>{try{localStorage.setItem('iclyne-cart',JSON.stringify(cart))}catch(e){};$('cc').textContent=cart.reduce((a,l)=>a+l.q,0)};
+const lp=l=>{if(l.b)return bundle(l.b,l.serum);const p=byId(l.id);return l.s?{...p,price:Math.round(p.price*90)/100,sub:'Subscribe and save, every '+l.s+' weeks'}:p};
+function bundle(id,serum){const b=B.find(x=>x.id===id);const items=b.items.map(i=>i==='density'?(serum||'density'):i);const full=items.reduce((a,i)=>a+byId(i).price,0);return{...b,items,full,price:Math.round(full*(1-b.off)),img:byId(items[0]).img}}
+function add(id,q=1,serum,sb){if(B.find(b=>b.id===id)){const k=id+(serum||'density');const f=cart.find(l=>l.k===k);f?f.q+=q:cart.push({k,b:id,serum:serum||'density',q})}else{const f=cart.find(l=>l.id===id&&(l.s||0)===(sb||0));f?f.q+=q:cart.push(sb?{id,q,s:sb}:{id,q})}save();toast(sb?'Subscription added to bag':'Added to bag')}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
+const dot=p=>p.mk?`<span class="mk ${p.mk}" title="${p.mk==='d'?'Density':'Root Strength'}">${p.mk.toUpperCase()}</span>`:'';
+
+function card(p){return `<article class="pc"><a class="ph" href="#product-${p.id}" style="--tint:${p.tint}"><img src="${p.img}" alt="${p.name}" style="height:${p.id==='mask'?'60%':'92%'}"></a>
+<div class="bd"><span class="step">Step ${p.step} · ${p.stepN}</span><h3><a href="#product-${p.id}" style="text-decoration:none">${p.name}</a></h3>
+<span class="pill">${dot(p)}${p.sub}</span><a class="small" href="#landing-${p.id}">Inside the formula</a><div class="row"><span>${money(p.price)} <span class="mute small">· ${p.size}</span></span><button class="btn solid" data-add="${p.id}" style="min-height:44px;padding:0 16px">Add</button></div></div></article>`}
+function bcard(b){const x=bundle(b.id);return `<article class="pc"><a class="ph" href="#home-ritual" style="--tint:#dedede"><div style="display:flex;align-items:flex-end;gap:6px;height:80%">${x.items.map(i=>`<img src="${byId(i).img}" alt="" style="height:${i==='mask'?'55%':'100%'};width:auto">`).join('')}</div></a>
+<div class="bd"><span class="step">Set · save ${b.off*100}%</span><h3>${b.name}</h3><span class="mute small">${b.desc}</span><div class="row"><span class="price">${money(x.price)}<s>${money(x.full)}</s></span><button class="btn solid" data-add="${b.id}" style="min-height:44px;padding:0 16px">Add</button></div></div></article>`}
+
+// HOME
+$('lineup').innerHTML=['shampoo','mask','density','root'].map(id=>{const p=byId(id);const h={shampoo:'100%',mask:'52%',density:'72%',root:'66%'}[id];return `<a href="#product-${id}" style="height:${h};display:flex;flex-direction:column;justify-content:flex-end"><img src="${p.img}" alt="${p.name}" style="max-height:calc(100% - 30px);margin:0 auto"><span>${dot(p)} ${p.name}</span></a>`}).join('');
+$('homeCards').innerHTML=P.map(card).join('');
+$('steps').innerHTML=[['shampoo','Cleanse','Refresh the scalp and clear buildup. Daily.'],['mask','Restore','Condition the lengths. 1 to 2 times a week.'],['density','Target','Leave-in serum on the scalp. Daily, choose Density or Root Strength.']].map(([id,t,d],i)=>`<div class="st"><img src="${byId(id).img}" alt="" ${id==='mask'?'style="height:70px"':''}><div><span class="step">Step ${i+1}</span><h3>${t}</h3><p class="mute" style="margin-top:6px">${d}</p><a href="#product-${id}" class="small">${byId(id).name}</a>${id==='density'?' <span class="small mute">or</span> <a href="#product-root" class="small">Root Strength</a>':''}</div></div>`).join('');
+$('bundles').innerHTML=B.map(b=>{const x=bundle(b.id);return `<div class="bun"><div class="imgs">${x.items.map(i=>`<img src="${byId(i).img}" alt="" class="${i==='mask'?'mk':''}">`).join('')}</div><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h3>${b.name}</h3><span class="save">Save ${b.off*100}%</span></div><p class="mute small">${b.desc}</p>
+<label class="small" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">Serum <select id="bs-${b.id}"><option value="density">Density (thicker-looking)</option><option value="root">Root Strength (breakage)</option></select></label>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="price" id="bp-${b.id}">${money(x.price)}<s>${money(x.full)}</s></span><button class="btn solid" data-bundle="${b.id}">Add set</button></div></div>`}).join('');
+B.forEach(b=>$('bs-'+b.id).addEventListener('change',e=>{const x=bundle(b.id,e.target.value);$('bp-'+b.id).innerHTML=`${money(x.price)}<s>${money(x.full)}</s>`;e.target.closest('.bun').querySelector('.imgs').innerHTML=x.items.map(i=>`<img src="${byId(i).img}" alt="" class="${i==='mask'?'mk':''}">`).join('')}));
+
+let pick=null;
+function finder(){
+ $('opts').innerHTML=Q.map(([k,t])=>`<button class="opt" data-q="${k}" aria-pressed="${pick===k}">${t}</button>`).join('');
+ $('vs').innerHTML=['density','root'].map(id=>{const p=byId(id);const on=!pick||pick==='dry'||Q.find(q=>q[0]===pick)[2]===id;return `<div class="sv ${on?'':'dim'}"><div class="top"><img src="${p.img}" alt=""><div>${dot(p)} <span class="tag">${p.size}</span><h3 style="margin-top:8px">${p.name}</h3><p class="small" style="color:#c5c5c5">${p.sub}</p></div></div><ul>${p.vs.map(v=>`<li>${v}</li>`).join('')}</ul><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#product-${id}" style="min-height:44px">Details</a><button class="btn gold" data-add="${id}" style="min-height:44px">Add ${money(p.price)}</button></div></div>`}).join('');
+ if(!pick){$('rec').innerHTML='';return}
+ const r=byId(Q.find(q=>q[0]===pick)[2]);
+ $('rec').innerHTML=pick==='dry'?`<p>Start with the <a href="#product-mask" style="color:var(--gold)">Restoring Hair Mask</a> for the lengths. Add a serum if you also want fuller-looking roots.</p>`:`<p>Your match: <b style="color:var(--gold)">${r.name}</b>. Pair it with the shampoo in the <a href="#home-ritual" style="color:var(--gold)">Full Ritual</a> and save 15%.</p>`;
+}
+finder();
+$('ing').innerHTML=ING.map(([n,w,d])=>`<div><b>${n}</b><span class="step">${w}</span><p class="mute small" style="margin-top:6px">${d}</p></div>`).join('');
+
+// CATALOG
+function catalog(){
+ const con=['fThin','fBreak','fDry','fScalp'].filter(i=>$(i).checked).map(i=>$(i).value);
+ const st=['fS1','fS2','fS3','fSet'].filter(i=>$(i).checked).map(i=>$(i).value);
+ let ps=P.filter(p=>(!con.length||p.con.some(c=>con.includes(c)))&&(!st.length||st.includes(String(p.step))));
+ const s=$('sort').value;if(s!=='ritual')ps=[...ps].sort((a,b)=>s==='low'?a.price-b.price:b.price-a.price);
+ const showSets=!st.length||st.includes('set');
+ $('catCards').innerHTML=ps.map(card).join('')+(showSets&&!con.includes('dry')?B.map(bcard).join(''):'');
+ $('count').textContent=(ps.length+(showSets&&!con.includes('dry')?B.length:0))+' items';
+}
+$('filters').addEventListener('change',catalog);$('sort').addEventListener('change',catalog);catalog();
+
+// PRODUCT
+let pq=1,sub=false;
+function pdp(id){
+ const p=byId(id)||byId('density');pq=1;
+ const other=p.id==='density'?byId('root'):p.id==='root'?byId('density'):null;
+ const rest=P.filter(x=>x.id!==p.id&&(x.step!==p.step));
+ $('pdp').innerHTML=`<section class="band" data-s="templates/product${p.mk?'.serum':''}.json · main-product"><div class="wrap">
+ <p class="small mute" style="margin-bottom:18px"><a href="#catalog">Shop all</a> / ${p.name}</p>
+ <div class="pdp"><div class="gal"><div class="thumbs"><div>Packshot</div><div>Texture</div><div>On hair</div><div>How to</div></div><div class="main" style="--tint:${p.tint}"><img src="${p.img}" alt="${p.name}" style="height:${p.id==='mask'?'60%':'100%'}"></div></div>
+ <div class="buy"><span class="step">Step ${p.step} · ${p.stepN}</span><h1>${p.name}</h1>
+ <span class="pill" style="justify-self:start">${dot(p)}${p.sub}</span>
+ <p class="serif" style="font-size:22px">${p.tag}</p><p class="mute">${p.short}</p>
+ <label class="radio"><input type="radio" name="pt" id="pOne" ${sub?'':'checked'}><span><b>One-time purchase</b><br><span class="mute small">${money(p.price)} · ${p.size}</span></span></label>
+ <label class="radio" data-s="app block: subscriptions"><input type="radio" name="pt" id="pSub" ${sub?'checked':''}><span><b>Subscribe and save 10%</b><br><span class="mute small">${money(p.price*.9)} · delivered every 6 weeks</span></span></label>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><div class="qty"><button id="qm" aria-label="Less">−</button><span id="qv">1</span><button id="qp" aria-label="More">+</button></div><button class="btn solid" style="flex:1" id="pAdd">Add to bag · ${money(p.price)}</button></div>
+ <p class="small mute">Free shipping over $75 · Sample price</p>
+ ${other?`<div class="upsell" style="margin-top:0" data-s="block: compare-with (metafield custom.compare_with)">${dot(other)}<span style="flex:1"><b>Looking for ${other.sub.toLowerCase()}?</b><br><span class="mute small">${other.name} is the other scalp serum.</span></span><a class="btn" href="#product-${other.id}">Compare</a></div>`:''}
+ <div><details open><summary>Key benefits</summary><div><ul class="benefits">${p.ben.map(b=>`<li>${b}</li>`).join('')}</ul></div></details>
+ <details><summary>Key ingredients</summary><div>${p.ing}<p style="margin-top:8px"><a href="#landing-${p.id}">See the full ingredient breakdown</a></p></div></details>
+ <details><summary>Full ingredient list (INCI)</summary><div>To be supplied by the brand.</div></details></div>
+ </div></div></div></section>
+ ${other?`<section class="band finder" data-s="section: compare-serums"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><h2>Density or Root Strength?</h2><div class="vs">${[p,other].map(s=>`<div class="sv"><div class="top"><img src="${s.img}" alt=""><div>${dot(s)} <span class="tag">${s.size}</span><h3 style="margin-top:8px">${s.name}</h3></div></div><p class="small" style="color:#c5c5c5">Choose it if</p><ul>${s.vs.map(v=>`<li>${v}</li>`).join('')}</ul></div>`).join('')}</div></div></section>`:''}
+ <section class="band" data-s="section: how-to-use (metafield custom.how_to_use)"><div class="wrap"><h2 style="margin-bottom:20px">How to use</h2><div class="howto">${p.how.map((h,i)=>`<div><span class="step">${i+1}</span><p style="margin-top:6px">${h}</p></div>`).join('')}</div></div></section>
+ <section class="band ritual" data-s="section: complete-the-ritual (product recommendations)"><div class="wrap"><h2 style="margin-bottom:24px">Complete the ritual</h2><div class="grid cards">${rest.map(card).join('')}${bcard(B[0])}</div></div></section>`;
+ $('qm').onclick=()=>{pq=Math.max(1,pq-1);$('qv').textContent=pq};
+ $('qp').onclick=()=>{pq++;$('qv').textContent=pq};
+ $('pAdd').onclick=()=>add(p.id,pq,null,$('pSub').checked?6:0);
+}
+
+
+// LANDING
+const FOR={shampoo:['Your scalp feels oily or heavy by day two','Hair looks flat and lacks volume','You want a fresh, cooling start to the routine'],
+ mask:['Lengths feel dry, rough or frizzy','Hair is coloured, bleached or heat-styled','Ends tangle and are hard to manage'],
+ density:['Hair looks thinner than it used to','The scalp shows through at the parting','You want more fullness at the roots'],
+ root:['You find more hair in the brush or shower','Hair feels weak and breaks easily','You want antioxidant care for the scalp']};
+const GR=['Core actives','Strand care','Scalp comfort','Botanicals','Sensorial'];
+const IN={
+ shampoo:[['Caffeine','Core actives','Scalp','Gives the scalp an energised, awake feel and pairs with rosemary in the cleanse.'],['Rosemary oil','Core actives','Scalp','A classic scalp-care botanical that refreshes and balances.'],['Biotin','Strand care','Lengths','Conditions the hair fibre for a stronger feel.'],['Hydrolyzed keratin','Strand care','Lengths','Small protein fragments that smooth the surface of each strand.'],['Panthenol','Scalp comfort','Both','Pro-vitamin B5 that helps hold moisture.'],['Glycerin','Scalp comfort','Both','A humectant that keeps the wash from feeling stripping.'],['Castor oil','Strand care','Lengths','Softens and adds slip.'],['Ginkgo biloba extract','Botanicals','Scalp','Antioxidant botanical extract.'],['Peppermint oil + menthol','Sensorial','Scalp','The cooling, tingling feel and the mint scent.']],
+ mask:[['Macadamia oil','Core actives','Lengths','Rich, soft oil that nourishes dry ends.'],['Argan oil','Core actives','Lengths','Adds shine and softness.'],['Jojoba oil','Core actives','Lengths','Light, close to the hair\'s own oils.'],['Marula oil','Core actives','Lengths','Smooths flyaways and frizz.'],['Hydrolyzed keratin','Strand care','Lengths','Smooths the strand surface.'],['Hydrolyzed silk','Strand care','Lengths','Silky slip and easier detangling.'],['Wheat protein','Strand care','Lengths','Adds body and manageability.'],['Niacinamide','Scalp comfort','Lengths','Vitamin B3 that supports a conditioned feel.'],['Aloe vera','Scalp comfort','Lengths','Soothing, hydrating plant juice.'],['Panthenol','Scalp comfort','Lengths','Helps hold moisture in the fibre.']],
+ density:[['Acetyl tetrapeptide-3','Core actives','Scalp','A peptide commonly used in hair-density care.'],['Red clover extract','Core actives','Scalp','Plant extract paired with the peptide in density complexes.'],['Saw palmetto extract','Core actives','Scalp','A botanical widely used in scalp-care formulas.'],['Caffeine','Core actives','Scalp','Energising scalp feel.'],['Niacinamide','Scalp comfort','Scalp','Supports a balanced-feeling scalp.'],['Hyaluronic acid','Scalp comfort','Scalp','Lightweight hydration without residue.'],['Panthenol + sodium PCA','Scalp comfort','Scalp','Moisture and comfort.'],['Baical skullcap','Botanicals','Scalp','Botanical extract used in scalp-care blends.'],['Ginger + licorice','Botanicals','Scalp','Botanical extracts for scalp comfort.']],
+ root:[['Caffeine','Core actives','Scalp','Energising scalp feel.'],['Acetyl tetrapeptide-3','Core actives','Scalp','A peptide commonly used in hair-density care.'],['Red clover','Core actives','Scalp','Paired with the peptide in the complex.'],['Saw palmetto','Core actives','Scalp','A botanical widely used in scalp-care formulas.'],['Hydrolyzed keratin','Strand care','Roots','Helps strengthen the look and feel of hair.'],['Ginseng','Botanicals','Scalp','Antioxidant root extract.'],['Green tea','Botanicals','Scalp','Antioxidant leaf extract.'],['Hyaluronic acid','Scalp comfort','Scalp','Lightweight hydration.'],['Panthenol','Scalp comfort','Scalp','Moisture and comfort.'],['Niacinamide','Scalp comfort','Scalp','Supports a healthy-feeling scalp.']]};
+let lq=1,lfreq=6;
+function landing(id){
+ const p=byId(id)||byId('density');lq=1;
+ const ins=IN[p.id],other=p.id==='density'?byId('root'):p.id==='root'?byId('density'):null;
+ const groups=GR.filter(g=>ins.some(i=>i[1]===g));const mx=Math.max(...groups.map(g=>ins.filter(i=>i[1]===g).length));
+ $('lpg').innerHTML=`<section class="lph" data-s="templates/product.landing.json · alternate product template"><div class="wrap">
+  <div><span class="step" style="color:#bbb">Step ${p.step} · ${p.stepN}</span><h1 style="margin-top:10px;font-size:clamp(40px,6.5vw,76px)">${dot(p)} ${p.name}</h1><p class="serif" style="font-size:26px;margin-top:14px">${p.tag}</p><p style="color:#bdbdbd;margin-top:14px;max-width:34em">${p.short}</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px">${p.ben.slice(0,3).map(b=>`<span class="pill" style="border-color:#555">${b}</span>`).join('')}</div>
+  <a class="btn" href="#lp-ing" style="margin-top:26px" data-jump="lp-ing">See what is inside</a></div>
+  <div class="lphi"><img src="${p.img}" alt="${p.name}" style="height:${p.id==='mask'?'55%':'100%'}"></div></div></section>
+ <div class="wrap lp">
+  <div class="lpc">
+   <section class="lps" data-s="section: who-its-for"><h2>Made for you if</h2><div class="howto" style="margin-top:20px">${FOR[p.id].map(f=>`<div><p>${f}</p></div>`).join('')}</div></section>
+   <section class="lps" data-s="section: formula-at-a-glance"><h2>The formula at a glance</h2><p class="mute" style="margin:8px 0 20px">${ins.length} key ingredients in ${groups.length} roles.</p>
+    <div class="grid" style="gap:10px">${groups.map(g=>{const n=ins.filter(i=>i[1]===g).length;return `<div class="brow"><span>${g}</span><div class="bar"><i style="width:${n/mx*100}%"></i></div><b>${n}</b></div>`}).join('')}</div></section>
+   <section class="lps" id="lp-ing" data-s="section: ingredient-breakdown (metaobjects: ingredient)"><h2>Ingredient by ingredient</h2>
+    ${groups.map(g=>`<h3 style="margin:28px 0 12px">${g}</h3><div class="igrid">${ins.filter(i=>i[1]===g).map(([n,,w,d])=>`<article class="icard"><div class="iph">Macro shot</div><div><b>${n}</b><span class="pill" style="margin:6px 0">Works on: ${w}</span><p class="mute small">${d}</p></div></article>`).join('')}</div>`).join('')}
+    <p class="note">Каждый ингредиент — метаобъект ingredient (название, роль, где работает, описание, фото). Один и тот же кофеин переиспользуется в шампуне и обеих сыворотках. Концентрации покажем, только если бренд их даст.</p></section>
+   <section class="lps" data-s="section: texture (image + text)"><div class="tx"><div class="iph" style="aspect-ratio:4/3">Texture video or macro photo</div><div><h2>How it feels</h2><p class="mute" style="margin-top:10px">${{shampoo:'A clear, fresh lather with a cooling mint finish on the scalp.',mask:'A rich, creamy balm that melts into the lengths and rinses clean.',density:'A weightless, water-light serum that absorbs fast and leaves no residue.',root:'A light serum that sinks in quickly, with no greasy film at the roots.'}[p.id]}</p><p class="small mute" style="margin-top:8px">Sample sensorial copy, to be confirmed.</p></div></div></section>
+   <section class="lps" data-s="section: how-to-use"><h2>How to use</h2><div class="howto" style="margin-top:20px">${p.how.map((h,i)=>`<div><span class="step">${i+1}</span><p style="margin-top:6px">${h}</p></div>`).join('')}</div></section>
+   ${other?`<section class="lps" data-s="section: compare-serums"><h2>Density or Root Strength?</h2><div class="cmp">${[p,other].map(s=>`<div class="${s===p?'cur':''}"><b>${dot(s)} ${s.name}</b><span class="small mute">${s.size} · ${s.sub}</span><ul>${s.vs.map(v=>`<li>${v}</li>`).join('')}</ul>${s===p?'<span class="small"><b>You are here</b></span>':`<a href="#landing-${s.id}" class="small">Open ${s.name}</a>`}</div>`).join('')}</div></section>`:''}
+   <section class="lps" data-s="section: complete-the-ritual"><h2>Part of the ritual</h2><div class="grid cards" style="margin-top:20px">${P.filter(x=>x.step!==p.step).map(card).join('')}</div></section>
+   <section class="lps" data-s="section: FAQ + INCI"><h2>Details</h2><details><summary>Full ingredient list (INCI)</summary><div>To be supplied by the brand.</div></details><details><summary>Is it safe for coloured hair?</summary><div>To be confirmed by the brand.</div></details><details><summary>How long does one bottle last?</summary><div>To be confirmed by the brand.</div></details></section>
+   <section class="lps" data-s="app block: reviews"><div class="ph-box">Reviews for ${p.name} will appear here.</div></section>
+  </div>
+  <aside class="float" data-s="block: sticky buy box (product form)">
+   <div class="fhead"><img src="${p.img}" alt=""><div><b>${dot(p)} ${p.name}</b><span class="small mute" style="display:block">${p.size} · ${p.sub}</span></div></div>
+   <div class="fdet">
+    <div class="r"><span>One-time</span><b>${money(p.price)}</b></div>
+    <div class="r"><span>Subscribe and save 10%</span><b>${money(Math.round(p.price*90)/100)}</b></div>
+    <label class="small" style="display:flex;justify-content:space-between;align-items:center;gap:8px">Deliver every <select id="lfreq"><option value="4">4 weeks</option><option value="6" selected>6 weeks</option><option value="8">8 weeks</option></select></label>
+    <div class="qty" style="justify-self:start"><button id="lqm" aria-label="Less">−</button><span id="lqv">1</span><button id="lqp" aria-label="More">+</button></div>
+   </div>
+   <div class="fbtns"><button class="btn solid" id="lAdd">Add to bag · ${money(p.price)}</button><button class="btn" id="lSub">Subscribe and save · ${money(Math.round(p.price*90)/100)}</button></div>
+   <button class="wish" id="lWish" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-9.3-8.6C1.2 8.6 3 5 6.4 5c2 0 3.3 1.1 4 2.3h3.2c.7-1.2 2-2.3 4-2.3C21 5 22.8 8.6 21.3 11.4 19 15.6 12 20 12 20z"/></svg><span>Save to wishlist</span></button>
+   <p class="small mute fdet">Free shipping over $75 · Skip or cancel the subscription any time · Sample prices</p>
+  </aside>
+ </div>`;
+ $('lqm').onclick=()=>{lq=Math.max(1,lq-1);$('lqv').textContent=lq};
+ $('lqp').onclick=()=>{lq++;$('lqv').textContent=lq};
+ $('lfreq').onchange=e=>lfreq=+e.target.value;
+ $('lAdd').onclick=()=>add(p.id,lq);
+ $('lSub').onclick=()=>add(p.id,lq,null,lfreq);
+ $('lWish').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'Saved to wishlist':'Save to wishlist';b.querySelector('path').setAttribute('fill',on?'currentColor':'none')};
+}
+
+// CART
+function totals(){const sub=cart.reduce((a,l)=>a+lp(l).price*l.q,0);return{sub,ship:sub>=75||!sub?0:7}}
+function missing(){const have=new Set(cart.flatMap(l=>l.b?lp(l).items:[l.id]));return P.filter(p=>!have.has(p.id)&&!(p.step===3&&(have.has('density')||have.has('root'))))[0]}
+function cartView(){
+ $('lines').innerHTML=cart.length?cart.map((l,i)=>{const x=lp(l);return `<div class="line"><div class="th"><img src="${x.img}" alt=""></div><div><b>${dot(x)} ${x.name}</b><p class="small mute">${l.b?x.items.map(j=>byId(j).name).join(' + '):x.sub+' · '+x.size}</p><div class="qty" style="margin-top:8px"><button data-q="${i}" data-d="-1" aria-label="Less">−</button><span>${l.q}</span><button data-q="${i}" data-d="1" aria-label="More">+</button></div></div><b>${money(x.price*l.q)}</b></div>`}).join(''):'<p class="mute" style="padding:30px 0">Your bag is empty. <a href="#catalog">Shop the line</a></p>';
+ const m=missing();
+ if(m&&cart.length)$('lines').innerHTML+=`<div class="upsell"><img src="${m.img}" alt="" style="height:70px;width:auto"><span style="flex:1"><b>Complete your ritual</b><br><span class="mute small">Add the ${m.name}, step ${m.step} of the routine.</span></span><button class="btn" data-add="${m.id}">Add ${money(m.price)}</button></div>`;
+ const t=totals(),left=Math.max(0,75-t.sub);
+ $('cartSum').innerHTML=`<p class="small">${left?`You are <b>${money(left)}</b> away from free shipping`:'You have free shipping'}</p><div class="bar"><i style="width:${Math.min(100,t.sub/75*100)}%"></i></div>
+ <div class="r"><span>Subtotal</span><b>${money(t.sub)}</b></div><div class="r mute small"><span>Shipping</span><span>${t.ship?money(t.ship):'Free'}</span></div><div class="r mute small"><span>Taxes</span><span>At checkout</span></div>
+ <a class="btn solid" href="#checkout" style="width:100%">Checkout</a><div class="express" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div style="background:#535353">Shop Pay</div><div style="background:#000">Apple Pay</div></div>`;
+}
+
+// CHECKOUT
+let shipSel='std';
+function ckView(){
+ const t=totals();const opts=[['std','Standard · 3 to 5 days',t.sub>=75?0:7],['exp','Express · 1 to 2 days',15]];
+ $('ship').innerHTML=opts.map(([k,n,c])=>`<label class="radio"><input type="radio" name="ship" id="ship-${k}" value="${k}" ${shipSel===k?'checked':''}><span style="flex:1">${n}</span><b>${c?money(c):'Free'}</b></label>`).join('');
+ const sc=opts.find(o=>o[0]===shipSel)[2];
+ const m=missing();$('ckUp').innerHTML=m?`<span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img src="${m.img}" alt="" style="height:56px;width:auto"><span><b>Add the ${m.name}</b> for ${money(m.price)}</span><button type="button" class="btn" data-add="${m.id}">Add</button></span>`:'Ritual complete';
+ $('ckSum').innerHTML=cart.map(l=>{const x=lp(l);return `<div class="r" style="align-items:center"><span style="display:flex;gap:10px;align-items:center"><span class="th" style="height:56px;width:48px;display:grid;place-items:center;background:light-dark(#ededed,#1f1f1f);border-radius:8px;padding:4px"><img src="${x.img}" alt="" style="max-height:100%;width:auto"></span><span class="small">${x.name} × ${l.q}</span></span><span>${money(x.price*l.q)}</span></div>`}).join('')+
+ `<div class="field" data-s="discount code"><input id="ckCode" placeholder="Discount code"></div><div class="r"><span>Subtotal</span><span>${money(t.sub)}</span></div><div class="r"><span>Shipping</span><span>${sc?money(sc):'Free'}</span></div><div class="r" style="font-size:20px"><b>Total</b><b>${money(t.sub+sc)}</b></div>`;
+}
+
+document.addEventListener('click',e=>{
+ const j=e.target.closest('[data-jump]');if(j){e.preventDefault();$(j.dataset.jump).scrollIntoView();return}
+ const a=e.target.closest('[data-add]');if(a){add(a.dataset.add);route(true);return}
+ const b=e.target.closest('[data-bundle]');if(b){add(b.dataset.bundle,1,$('bs-'+b.dataset.bundle).value);return}
+ const q=e.target.closest('[data-q]');
+ if(q&&q.classList.contains('opt')){pick=q.dataset.q;finder();return}
+ if(q&&q.dataset.d){const i=+q.dataset.q;cart[i].q+=+q.dataset.d;if(cart[i].q<1)cart.splice(i,1);save();cartView();return}
+});
+document.addEventListener('change',e=>{if(e.target.name==='ship'){shipSel=e.target.value;ckView()}if(e.target.name==='pt')sub=e.target.id==='pSub'});
+$('pay').addEventListener('click',e=>{e.preventDefault();toast('Prototype: the order is not placed')});
+$('nl').addEventListener('submit',e=>{e.preventDefault();toast('Prototype: not subscribed')});
+$('annT').addEventListener('change',e=>document.body.classList.toggle('ann',e.target.checked));
+
+function route(keep){
+ const h=location.hash.slice(1)||'home';
+ let v=h.startsWith('product-')?'product':h.startsWith('landing-')?'landing':h.startsWith('home-')?'home':h;
+ if(!$('v-'+v))v='home';
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+ document.querySelectorAll('#pnav a').forEach(a=>{const t=a.getAttribute('href').slice(1);a.classList.toggle('on',t===v||(v==='product'&&t.startsWith('product'))||(v==='landing'&&t.startsWith('landing')))});
+ if(v==='product'&&!keep)pdp(h.slice(8));
+ if(v==='landing'&&!keep)landing(h.slice(8));
+ document.body.classList.toggle('onlp',v==='landing');
+ if(v==='cart')cartView();
+ if(v==='checkout')ckView();
+ if(keep)return;
+ if(h.startsWith('home-')){const el=$(h);el&&el.scrollIntoView()}else scrollTo(0,0);
+}
+document.getElementById('risk').innerHTML=RISK.map(([w,n,r,why,s])=>`<tr><td>${w}</td><td>${n}</td><td><span class="risk ${r}">${{h:'Высокий',m:'Средний',l:'Низкий'}[r]}</span><br><span class="small mute">${why}</span></td><td>${s}</td></tr>`).join('');
+document.getElementById('map').innerHTML=MAP.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+addEventListener('hashchange',()=>route());
+save();route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

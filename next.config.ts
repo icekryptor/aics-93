@@ -19,6 +19,20 @@ const nextConfig: NextConfig = {
         source: "/kp/cooleso",
         destination: "/kp/cooleso.html",
       },
+      // Закрытые прототипы для клиентов: статичный HTML по неугадываемой ссылке
+      {
+        source: "/p/iclyne-y6sw13ltin",
+        destination: "/p/iclyne-y6sw13ltin/index.html",
+      },
+    ];
+  },
+  // Прототипы /p/* не индексируются: заголовок поверх meta robots в самом HTML
+  async headers() {
+    return [
+      {
+        source: "/p/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      },
     ];
   },
   async redirects() {
